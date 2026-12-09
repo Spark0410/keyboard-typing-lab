@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keyboard &amp; Typing Lab</title>
+  <meta name="description" content="Test every key on your keyboard and practise your typing speed in the browser." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230ea5e9'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%230b1220' font-family='sans-serif'%3E%E2%8C%A8%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">⌨</span>
+      <span>Keyboard &amp; Typing Lab</span>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Tools">
+      <button class="tab is-active" data-tab="keyboard" role="tab" aria-selected="true">Keyboard tester</button>
+      <button class="tab" data-tab="typing" role="tab" aria-selected="false">Typing test</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ KEYBOARD TESTER ============ -->
+    <section id="panel-keyboard" class="panel is-active" role="tabpanel">
+      <div class="toolbar">
+        <label class="field">
+          <span>Layout</span>
+          <select id="layoutSelect">
+            <option value="60">60%</option>
+            <option value="75">75%</option>
+            <option value="tkl">TKL (tenkeyless)</option>
+            <option value="full">Full size (with numpad)</option>
+            <option value="laptop">Laptop</option>
+          </select>
+        </label>
+
+        <label class="field field-range">
+          <span>Key size <output id="scaleValue">100%</output></span>
+          <input id="scaleRange" type="range" min="0.6" max="1.8" step="0.05" value="1" />
+        </label>
+
+        <button id="resetKeys" class="btn btn-ghost" type="button">Reset tested keys</button>
+      </div>
+
+      <div class="pressed-bar">
+        <div class="pressed-key" id="lastKey">—</div>
+        <div class="pressed-meta">
+          <div><span class="label">Key</span> <strong id="lastKeyLabel">Press any key</strong></div>
+          <div><span class="label">Code</span> <code id="lastKeyCode">—</code></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-text"><strong id="testedCount">0</strong> / <span id="totalCount">0</span> keys tested</div>
+          <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </div>
+
+      <div class="board-wrap" id="boardWrap">
+        <div class="board" id="board" aria-label="On-screen keyboard"></div>
+      </div>
+
+      <div class="legend">
+        <span><i class="dot dot-tested"></i> Tested (passed)</span>
+        <span><i class="dot dot-pressed"></i> Pressed now</span>
+        <span><i class="dot dot-untested"></i> Not tested yet</span>
+        <span class="hint">Tip: you can also click or tap a key to mark it as tested.</span>
+      </div>
+    </section>
+
+    <!-- ============ TYPING TEST ============ -->
+    <section id="panel-typing" class="panel" role="tabpanel">
+      <div class="toolbar">
+        <div class="field">
+          <span>Duration</span>
+          <div class="segmented" id="durationGroup">
+            <button type="button" data-duration="15">15s</button>
+            <button type="button" data-duration="30" class="is-active">30s</button>
+            <button type="button" data-duration="60">60s</button>
+          </div>
+        </div>
+        <button id="restartTyping" class="btn btn-ghost" type="button">Restart</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="stat-value" id="statTime">30</span><span class="stat-label">seconds left</span></div>
+        <div class="stat"><span class="stat-value" id="statWpm">0</span><span class="stat-label">WPM</span></div>
+        <div class="stat"><span class="stat-value" id="statAccuracy">100%</span><span class="stat-label">accuracy</span></div>
+        <div class="stat"><span class="stat-value" id="statMistakes">0</span><span class="stat-label">mistakes</span></div>
+      </div>
+
+      <div class="type-wrap" id="typeWrap">
+        <div class="type-text" id="typeText" aria-hidden="true"></div>
+        <input
+          id="typeInput"
+          class="type-input"
+          type="text"
+          autocomplete="off"
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
+          aria-label="Typing input"
+        />
+        <p class="type-hint" id="typeHint">Click here and start typing. The timer starts on your first key.</p>
+      </div>
+
+      <div class="result hidden" id="typingResult">
+        <h2>Time is up</h2>
+        <div class="result-grid">
+          <div><span class="stat-value" id="resWpm">0</span><span class="stat-label">WPM</span></div>
+          <div><span class="stat-value" id="resAccuracy">0%</span><span class="stat-label">accuracy</span></div>
+          <div><span class="stat-value" id="resMistakes">0</span><span class="stat-label">mistakes</span></div>
+          <div><span class="stat-value" id="resChars">0</span><span class="stat-label">correct characters</span></div>
+        </div>
+        <button id="resultRestart" class="btn btn-primary" type="button">Try again</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Made for Ayush · runs fully in your browser</span>
+  </footer>
+
+  <script src="keyboard.js"></script>
+  <script src="typing.js"></script>
+</body>
+</html>
